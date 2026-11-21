@@ -1,0 +1,6 @@
+{
+  "name": "Hydro-Analysis",
+  "description": "Monitor water consumption, calculate estimated bills, and detect unusual increases in water usage across households and properties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+
+:root {
+  /* font familiess */
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+ /*background colors*/
+  --hydro-bg-base: #041024;
+  --hydro-bg-radial-top: #0a244d;
+  --hydro-bg-radial-side: #071a38;
+
+  /* card and panel surfaces */
+  --hydro-surface: #091b38;
+  --hydro-surface-elevated: #0e254a;
+  --hydro-surface-hover: #13305e;
+  --hydro-border: rgba(96, 165, 250, 0.18);
+  --hydro-border-strong: rgba(56, 189, 248, 0.36);
+
+  /*title gradient*/
+  --hydro-title-gradient: linear-gradient(
+    120deg,
+    #f0f9ff 0%,
+    #7dd3fc 38%,
+    #38bdf8 72%,
+    #60a5fa 100%
+  );
+  --hydro-title-glow: 0 4px 28px rgba(56, 189, 248, 0.28);
+
+  /* text hierarchy */
+  --hydro-text-primary: #eaf3ff;
+  --hydro-text-secondary: #a5c4e8;
+  --hydro-text-muted: #6f93bf;
+
+  /* accent colors */
+  --hydro-accent: #2563eb;
+  --hydro-accent-hover: #3b82f6;
+  --hydro-accent-cyan: #38bdf8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--hydro-bg-base);
+    color: var(--hydro-text-primary);
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--hydro-bg-base);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, var(--hydro-bg-radial-top), transparent 70%),
+      radial-gradient(circle at 85% 25%, var(--hydro-bg-radial-side), transparent 50%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/*=======
+TITLE GRADIENT
+=========*/
+
+.hydro-title-gradient {
+  font-family: var(--font-display);
+  background-image: var(--hydro-title-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(var(--hydro-title-glow));
+  text-wrap: balance;
+}
+
+.hydro-display-font {
+  font-family: var(--font-display);
+}
+
+.hydro-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar matching the blue theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--hydro-bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #173566;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #224c8f;
+}
