@@ -1,7 +1,7 @@
 import { ComputedReadingReport, MeterReading, PropertyMeter, RateConfig } from '../types/hydro';
 
 /**
- * calculates estimated water bill using tiered volume pricing + fixed service fee
+ * calculates estimated water bill using tiered volume pricing + fixed service fee.
  */
 export function calculateEstimatedBill(
   consumption: number,
@@ -32,7 +32,7 @@ export function calculateEstimatedBill(
 /**
  * computes full consumption, estimated bills, and unusual high-usage detection
  * across all recorded readings by comparing each reading against prior readings
- * for the same water meter
+ * for the same water meter.
  */
 export function buildComputedReports(
   properties: PropertyMeter[],
@@ -83,7 +83,7 @@ export function buildComputedReports(
     });
   }
 
-  // return newest first for tables and recent lists
+  // return newest first for tables and recent lists.
   return reports.sort((a, b) => {
     const monthCmp = b.reading.billingMonth.localeCompare(a.reading.billingMonth);
     if (monthCmp !== 0) return monthCmp;
@@ -91,9 +91,8 @@ export function buildComputedReports(
   });
 }
 
-/**
- * get the latest meter reading valuee for a given property
- */
+//get the latest meter reading valuee for a given property.
+ 
 export function getLatestMeterValue(property: PropertyMeter, readings: MeterReading[]): number {
   const propReadings = readings
     .filter((r) => r.propertyId === property.id)
@@ -105,9 +104,8 @@ export function getLatestMeterValue(property: PropertyMeter, readings: MeterRead
   return propReadings[0].currentReading;
 }
 
-/**
- * format YYYY-MM into readable month label (e.g. "Oct 2026")
- */
+//format YYYY-MM into readable month label (e.g. "Oct 2026")
+
 export function formatBillingMonth(billingMonth: string): string {
   const [yearStr, monthStr] = billingMonth.split('-');
   const year = Number(yearStr);
@@ -127,9 +125,8 @@ export function formatCurrency(amount: number, symbol: string): string {
   })}`;
 }
 
-/**
- * exports filtered monthly reports as a downloadable CSV file
-**/
+//exports filtered monthly reports as a downloadable CSV file.
+
 export function exportReportsToCsv(reports: ComputedReadingReport[], currencySymbol: string): void {
   const headers = [
     'Billing Month',

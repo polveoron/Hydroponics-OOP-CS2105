@@ -13,7 +13,6 @@
 export const HYDRO_THEME = {
   /**
    * Layout container width & spacing:
-   * Adjust `max-w-7xl` or horizontal padding (`px-4 sm:px-6 lg:px-8`) to widen or tighten the layout.
    */
   layout: {
     container: 'mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8',
@@ -44,7 +43,7 @@ export const HYDRO_THEME = {
   },
 
   /**
-   * yay buttons
+   * Button Styles:
    */
   buttons: {
     primary:
@@ -58,7 +57,7 @@ export const HYDRO_THEME = {
   },
 
   /**
-   * consumption bars and anomaly indicators in the monthly consumption chart:
+   * Consumption bars and anomaly indicators in the monthly consumption chart:
    */
   chart: {
     barStart: '#38bdf8', // top pf normal usage bars
@@ -70,7 +69,7 @@ export const HYDRO_THEME = {
   },
 
   /**
-   * status indicators for normal vs. unusual high consumption readings :
+   * Status indicators for normal vs. unusual high consumption readings:
    */
   status: {
     normalText: 'text-sky-300',
