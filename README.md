@@ -60,7 +60,7 @@ Many households and multi-unit properties only discover excessive water usage or
 ## 8. Team Members and Roles
 - **Capul, Reen Earl Paolo** — Frontend Developer, Documentation
 - **Endaya, Cedrick M.** — Backend Developer
-- **Gabaldon, Lance Gencedrick B.** — Team Leader, Frontend Developer, Testing
+- **Gabaldon, Lance Gencedrick B.** — Team Leader, Frontend Developer, Beta Tester
 
 ---
 
