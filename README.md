@@ -68,13 +68,24 @@ Many households and multi-unit properties only discover excessive water usage or
 
 
 - **Abstraction**:
-  - 
+  - BaseEntity and PropertyMeter are abstract classes: they define what every entity or property has, and leave role-specific parts (getRole(), getUsageProfile()) to subclasses.
+BillingStrategy, AnomalyDetector and Repository are interfaces: the services only know what is done, not how.
+
 - **Encapsulation**:
-  - 
+  - All fields are private final; objects are validated in their constructors, so an invalid MeterReading (current lower than previous) or RateConfig (negative rate) can never exist.
+RateConfig is immutable: settings change through merge(), which builds a new validated object.
+Consumption is calculated by MeterReading.getConsumption() instead of being stored where it could go out of sync.
+
 - **Inheritance**:
-  - 
+  - PropertyMeter and MeterReading extend BaseEntity (shared id, createdAt, equals, hashCode).
+HouseholdMeter, ApartmentMeter, PropertyManagerMeter, BusinessMeter and WaterProviderMeter extend PropertyMeter.
+PropertyRepository and ReadingRepository extend JsonFileRepository; every handler extends BaseHandler; every error extends HydroException.
+
 - **Polymorphism**:
-  - 
+  - ReportService calls BillingStrategy.calculate() and AnomalyDetector.evaluate() on the interface; TieredBillingStrategy or FlatRateBillingStrategy can be swapped in with no other change.
+property.describe() and getUsageProfile() behave differently for each PropertyMeter subclass.
+BaseHandler catches any HydroException and calls getStatus(); each exception type returns its own HTTP code.
+
 ---
 
 ## 10. Instructions for Running the Program
