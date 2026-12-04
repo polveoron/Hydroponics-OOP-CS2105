@@ -1,5 +1,5 @@
 import { CheckCircle2, RotateCcw } from 'lucide-react';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useState } from 'react';
 import { DEFAULT_RATE_CONFIG } from '../data/initialData';
 import { HYDRO_THEME } from '../themeConfig';
 import { RateConfig } from '../types/hydro';
@@ -15,6 +15,9 @@ export function RatesView({ rateConfig, onUpdateRates, onResetAllData }: RatesVi
   const [formState, setFormState] = useState<RateConfig>(rateConfig);
   const [sampleUsage, setSampleUsage] = useState<number>(32);
   const [savedNotice, setSavedNotice] = useState(false);
+  useEffect(() => {
+  setFormState(rateConfig);
+  }, [rateConfig]);
 
   const preview = calculateEstimatedBill(sampleUsage, formState);
 
