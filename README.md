@@ -53,7 +53,11 @@ Many households and multi-unit properties only discover excessive water usage or
 - **Browser `localStorage`** (Client-side state persistence for standalone frontend mode)
 
 ### Backend 
-- (pakilagay na lang here #Pastedat)
+- Java	Main backend programming language
+Java HTTP Server (HttpServer)	Handles HTTP requests and API endpoints
+JSON	Stores and exchanges application data
+Java File I/O	Reads and writes stored JSON data
+Java OOP	Organizes backend functionality into classes and interfaces
 
 ---
 
