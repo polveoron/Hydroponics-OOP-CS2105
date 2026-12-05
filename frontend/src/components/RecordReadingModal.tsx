@@ -132,15 +132,15 @@ export function RecordReadingModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#020917]/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#020917]/80 backdrop-blur-sm p-3"
       role="dialog"
       aria-modal="true"
       aria-labelledby="record-reading-title"
     >
-      <div className={`${HYDRO_THEME.surfaces.panelElevated} w-full max-w-lg p-6 shadow-2xl`}>
-        <div className="flex items-start justify-between gap-4 mb-5">
+      <div className={`${HYDRO_THEME.surfaces.panelElevated} w-full max-w-md max-h-[92vh] overflow-y-auto p-5 shadow-2xl`}>
+        <div className="flex items-start justify-between gap-4 mb-3">
           <div>
-            <h2 id="record-reading-title" className="hydro-title-gradient text-2xl font-bold">
+            <h2 id="record-reading-title" className="hydro-title-gradient text-xl font-bold">
               Record Monthly Reading
             </h2>
             <p className={HYDRO_THEME.typography.metaText}>
@@ -157,7 +157,7 @@ export function RecordReadingModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-3">
           <div>
             <label htmlFor="reading-property" className="block text-xs font-medium text-[#b8d4f5] mb-1.5">
               Property &amp; Water Meter
@@ -225,7 +225,7 @@ export function RecordReadingModal({
           </div>
 
           {/* calculation preview */}
-          <div className="rounded-xl bg-[#05132b] border border-sky-400/20 p-4 space-y-3">
+          <div className="rounded-xl bg-[#05132b] border border-sky-400/20 p-3 space-y-2">
             <div className="flex items-center justify-between text-xs text-[#9ec2eb]">
               <span>Calculation Preview</span>
               <span className="hydro-tabular">
@@ -236,13 +236,13 @@ export function RecordReadingModal({
             <div className="grid grid-cols-2 gap-4 pt-1 border-t border-sky-400/15">
               <div>
                 <p className="text-xs text-[#7fa4d1]">Calculated Consumption</p>
-                <p className="hydro-tabular text-xl font-semibold text-sky-300 mt-0.5">
+                <p className="hydro-tabular text-lg font-semibold text-sky-300 mt-0.5">
                   {isValidNumber && consumption >= 0 ? `${consumption.toFixed(2)} m³` : '—'}
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-xs text-[#7fa4d1]">Estimated Water Bill</p>
-                <p className="hydro-tabular text-xl font-semibold text-[#eaf3ff] mt-0.5">
+                <p className="hydro-tabular text-lg font-semibold text-[#eaf3ff] mt-0.5">
                   {isValidNumber && consumption >= 0
                     ? formatCurrency(billPreview.estimatedBill, rateConfig.currencySymbol)
                     : '—'}
@@ -278,7 +278,7 @@ export function RecordReadingModal({
             </p>
           )}
 
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="flex items-center justify-end gap-3 pt-1">
             <button type="button" onClick={onClose} className={HYDRO_THEME.buttons.secondary}>
               Cancel
             </button>
