@@ -62,9 +62,9 @@ Java OOP	Organizes backend functionality into classes and interfaces
 ---
 
 ## 8. Team Members and Roles
-- **Capul, Reen Earl Paolo** — Frontend Developer, Documentation
+- **Capul, Reen Earl Paolo** — Frontend Developer
 - **Endaya, Cedrick M.** — Backend Developer
-- **Gabaldon, Lance Gencedrick B.** — Team Leader, Frontend Developer, Beta Tester
+- **Gabaldon, Lance Gencedric B.** — Team Leader, Beta Tester, Documentation
 
 ---
 
